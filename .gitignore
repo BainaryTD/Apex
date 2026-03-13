@@ -1,0 +1,135 @@
+# ============================================================
+# Trading Bot Pro — .gitignore
+# ============================================================
+
+# ── Secrets & Config ─────────────────────────────────────────
+.env
+*.env.local
+*.env.production
+secrets.json
+api_keys.txt
+
+# ── Database ─────────────────────────────────────────────────
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# ── Logs ─────────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env/
+.conda/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# ── PyInstaller (ถ้า build เป็น .exe) ────────────────────────
+*.spec
+/dist
+/build
+
+# ── Testing ───────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+coverage.xml
+*.cover
+.hypothesis/
+test_results/
+
+# ── IDE & Editor ─────────────────────────────────────────────
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+
+# Vim/Neovim
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ── OS Files ─────────────────────────────────────────────────
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.directory
+
+# ── Backtest Exports ──────────────────────────────────────────
+exports/
+backtest_exports/
+*.csv
+*.xlsx
+# ยกเว้น: อยากเก็บ sample data ไว้
+!sample_data/*.csv
+
+# ── Static Analysis ──────────────────────────────────────────
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+.ruff_cache/
+
+# ── Temp / Scratch ────────────────────────────────────────────
+tmp/
+temp/
+scratch/
+*.tmp
+*.bak
+*.orig
+setup_structure.py
+
+# ── Jupyter (ถ้ามี notebook) ──────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Docker (future) ──────────────────────────────────────────
+.dockerenv
+docker-compose.override.yml

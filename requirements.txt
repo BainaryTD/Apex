@@ -1,0 +1,42 @@
+# ============================================================
+# Trading Bot Pro — Dependencies
+# Python 3.12+
+# ============================================================
+
+# Core UI Framework
+PyQt5==5.15.10
+pyqtgraph==0.13.7
+
+# Data Processing
+pandas==2.2.2
+numpy==1.26.4
+ta==0.11.0              # Technical Analysis: EMA, RSI, MACD, Bollinger
+
+# Market Data Sources
+yfinance==0.2.40        # Stocks + Gold (GLD/XAUUSD proxy)
+python-binance==1.0.19  # Crypto via Binance REST
+requests==2.32.3        # HTTP fallback adapter
+
+# Config & Environment
+python-dotenv==1.0.1
+
+# Logging
+colorlog==6.8.2         # Colored terminal output
+
+# Timezone
+pytz==2024.1
+
+# Type hints backport (Python 3.12 has built-in, but for clarity)
+# python-dateutil==2.9.0
+
+# ============================================================
+# Optional — uncomment when migrating to PostgreSQL
+# psycopg2-binary==2.9.9
+# sqlalchemy==2.0.30
+# ============================================================
+
+# ============================================================
+# Optional — uncomment for broker integrations
+# alpaca-trade-api==3.3.0   # Alpaca (stocks)
+# ccxt==4.3.43               # Multi-exchange crypto
+# ============================================================
