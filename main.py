@@ -1,57 +1,60 @@
 """
 main.py
 ────────
-Trading Bot Pro — Application Entry Point
+Trading Bot Pro — Application Entry Point / จุดเริ่มต้นแอปพลิเคชัน
 
-Boot sequence:
-1. Load settings from .env
-2. Setup logging
-3. Initialize database (create tables if needed)
-4. Create DataManager
-5. Create BotService
-6. Start PyQt5 application
-7. Show MainWindow
-8. Clean shutdown on exit
+Boot sequence (ลำดับการทำงาน):
+1. (หนึ่ง) Load settings from .env / โหลดการตั้งค่าจากไฟล์ .env
+2. (สอง) Setup logging / ตั้งค่าระบบจัดการ Log
+3. (สาม) Initialize database (create tables if needed) / เริ่มต้นฐานข้อมูล (สร้างตารางหากยังไม่มี)
+4. (สี่) Create DataManager / สร้างส่วนจัดการข้อมูล (DataManager)
+5. (ห้า) Create BotService / สร้างบริการหลักของบอท (BotService)
+6. (หก) Start PyQt5 application / เริ่มการทำงานแอปพลิเคชัน PyQt5
+7. (เจ็ด) Show MainWindow / แสดงหน้าต่างหลัก (MainWindow)
+8. (แปด) Clean shutdown on exit / ทำความสะอาดระบบก่อนจบการทำงาน
 
-Run with:
+Run with (วิธีรัน):
     python main.py
 
-Requirements:
+Requirements (สิ่งที่ต้องติดตั้ง):
     pip install -r requirements.txt
 """
 
 import sys
 import os
 
-# ── Ensure project root is on path ────────────────────────────────────────────
+# ── 1. (หนึ่ง) Ensure project root is on path / ตรวจสอบเส้นทางโฟลเดอร์ให้ถูกต้อง ────────────────────────────────────
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-# ── Load settings FIRST (before any module imports that read settings) ─────────
+# ── 2. (สอง) Load settings FIRST (before any module imports that read settings) / โหลดการตั้งค่าเป็นอันดับแรก ─────────
 from config.settings import settings
 
-# ── Setup logging SECOND ──────────────────────────────────────────────────────
+# ── 3. (สาม) Setup logging SECOND / ตั้งค่าระบบจัดการ Log เป็นอันดับที่สอง ──────────────────────────────────────────
 from utils.logger import get_logger
 logger = get_logger("main")
 logger.info(f"Starting {settings.app_name} {settings.version}")
 logger.info(f"Mode: {settings.app_mode.upper()} | Python: {sys.version.split()[0]}")
 
-# ── Initialize Database ───────────────────────────────────────────────────────
+# ── 4. (สี่) Initialize Database / เริ่มต้นระบบฐานข้อมูล ─────────────────────────────────────────────────────────
 from database.connection import initialize_database
 initialize_database(settings.db_abs_path)
 
-# ── Create Core Services ──────────────────────────────────────────────────────
+# ── 5. (ห้า) Create Core Services / สร้างบริการหลักทั้งหมด ──────────────────────────────────────────────────────
 from data.data_manager import DataManager
 from services.bot_service import BotService
 
 data_manager = DataManager(settings)
 bot_service  = BotService(settings, data_manager)
 
-# ── Launch Qt Application ─────────────────────────────────────────────────────
+# ── 6. (หก) Launch Qt Application / เรียกใช้งานแอปพลิเคชัน Qt ─────────────────────────────────────────────────────
 from PyQt5.QtWidgets import QApplication
-from PyQt5.QtCore import Qt
+from PyQt5.QtCore import Qt, QLocale
 from PyQt5.QtGui import QFont
 
 def main():
+    # Force application-wide English locale to use standard Arabic numerals (123) instead of local system digits (e.g. ๑๒๓)
+    QLocale.setDefault(QLocale(QLocale.English, QLocale.UnitedStates))
+
     # High DPI support (important for 4K displays)
     QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
     QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
